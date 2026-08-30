@@ -1,0 +1,27 @@
+# dependências
+node_modules/
+
+# variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# banco local do protótipo
+db.json
+
+# imagens geradas pela IA
+public/generated/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# configurações locais do editor
+.vscode/
+.idea/

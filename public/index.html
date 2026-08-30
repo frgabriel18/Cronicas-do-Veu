@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crônicas do Véu — Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-noise"></div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <section id="authView" class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="brand-mark">✦</span>
+          <div>
+            <h1>Crônicas do Véu</h1>
+            <p>
+              RPG online com mestre automático, lobby, campanhas e base para IA.
+            </p>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="tab-button active" data-auth-tab="login">
+            Entrar
+          </button>
+          <button class="tab-button" data-auth-tab="register">
+            Criar conta
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            <span>E-mail</span>
+            <input type="email" id="loginEmail" required />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input type="password" id="loginPassword" required />
+          </label>
+          <button class="btn primary wide" type="submit">Entrar</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>
+            <span>Nome da conta</span>
+            <input type="text" id="registerName" required />
+          </label>
+          <label>
+            <span>E-mail</span>
+            <input type="email" id="registerEmail" required />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input type="password" id="registerPassword" required />
+          </label>
+          <button class="btn primary wide" type="submit">Criar conta</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="appView" class="app-shell hidden">
+      <header class="topbar">
+        <div class="brand-side">
+          <div class="brand-mark">✦</div>
+          <div>
+            <strong>CRÔNICAS DO VÉU</strong>
+            <small>online • mestre automático • IA</small>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-btn active" data-page="home">Início</button>
+          <button class="nav-btn" data-page="characters">Personagens</button>
+          <button class="nav-btn" data-page="campaigns">Campanhas</button>
+          <button class="nav-btn" data-page="adventure">Aventura</button>
+        </nav>
+
+        <div class="user-side">
+          <div>
+            <strong id="currentUserName">Conta</strong>
+            <small id="currentUserEmail">email</small>
+          </div>
+          <button class="btn ghost" id="logoutButton">Sair</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">VERSÃO 3 • ONLINE</span>
+              <h1>
+                Campanhas vivas,<br /><span
+                  >contas reais e mestre com base para IA.</span
+                >
+              </h1>
+              <p>
+                Crie personagens com aparência detalhada, monte campanhas com
+                convidados específicos, gere cenas, acompanhe resumos e jogue em
+                lobby online com progresso salvo automaticamente.
+              </p>
+              <div class="hero-actions">
+                <button class="btn primary" data-open-page="characters">
+                  Criar personagem
+                </button>
+                <button class="btn ghost" data-open-page="campaigns">
+                  Criar campanha
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-panel">
+              <div class="hero-chip">Novidades desta versão</div>
+              <ul class="feature-list">
+                <li>Botão <strong>Prosseguir</strong> após cada ação</li>
+                <li>Lobby com <strong>contas, convites e pronto</strong></li>
+                <li>
+                  <strong>Estatísticas</strong> de personagens e campanhas
+                </li>
+                <li>Resumo da <strong>história até onde ela parou</strong></li>
+                <li>Descrição de <strong>aparência</strong> com prévia</li>
+                <li>Base de <strong>IA para texto e imagem</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-characters">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">ARQUIVO DE HERÓIS</span>
+              <h2>Criação de personagens</h2>
+              <p>
+                Depois de criar, o formulário reinicia automaticamente para
+                facilitar novos personagens.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <form id="characterForm" class="card panel">
+              <div class="grid two-col compact">
+                <label>
+                  <span>Nome</span>
+                  <input
+                    type="text"
+                    id="charName"
+                    required
+                    placeholder="Ex.: Arkan Voss"
+                  />
+                </label>
+
+                <label>
+                  <span>Raça</span>
+                  <select id="charRace">
+                    <option>Humano</option>
+                    <option>Elfo</option>
+                    <option>Anão</option>
+                    <option>Orc</option>
+                    <option>Vampiro</option>
+                    <option>Feérico</option>
+                    <option>Draconato</option>
+                    <option>Android</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Classe</span>
+                  <select id="charClass">
+                    <option>Guerreiro</option>
+                    <option>Mago</option>
+                    <option>Ladino</option>
+                    <option>Necromante</option>
+                    <option>Caçador</option>
+                    <option>Paladino</option>
+                    <option>Pistoleiro</option>
+                    <option>Hacker</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Origem</span>
+                  <input
+                    type="text"
+                    id="charOrigin"
+                    placeholder="Ex.: Nobreza caída"
+                  />
+                </label>
+              </div>
+
+              <label>
+                <span>História do personagem</span>
+                <textarea
+                  id="charStory"
+                  rows="4"
+                  placeholder="Conte a história, motivações e segredos do personagem."
+                ></textarea>
+              </label>
+
+              <label>
+                <span>Aparência e visual do personagem</span>
+                <textarea
+                  id="charAppearance"
+                  rows="4"
+                  placeholder="Ex.: cabelo grande e preto, olhos escuros e uma cicatriz que cruza o olho esquerdo."
+                ></textarea>
+              </label>
+
+              <div class="attribute-head">
+                <div>
+                  <h3>Atributos</h3>
+                  <p>Pontos restantes: <strong id="pointsLeft">24</strong></p>
+                </div>
+              </div>
+
+              <div id="attributeControls" class="attribute-grid"></div>
+
+              <div class="attribute-help card subtle">
+                <h4>O que cada atributo faz?</h4>
+                <ul id="attributeDescriptions"></ul>
+              </div>
+
+              <button class="btn primary wide" type="submit">
+                Salvar personagem
+              </button>
+            </form>
+
+            <div class="right-stack">
+              <div class="card panel">
+                <div class="card-title">
+                  <h3>Prévia do personagem</h3>
+                </div>
+                <div id="characterPreview" class="character-preview"></div>
+              </div>
+
+              <div class="card panel">
+                <div class="card-title row-between">
+                  <h3>Seus personagens</h3>
+                  <span class="count-badge" id="characterCount">0</span>
+                </div>
+                <div id="characterList" class="stack-list empty">
+                  <p>Nenhum personagem criado ainda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-campaigns">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">FORJE UMA CAMPANHA</span>
+              <h2>Criação de campanhas online</h2>
+              <p>
+                Você escolhe quantos jogadores precisa, quem será convidado e
+                qual personagem seu entra como anfitrião.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid two-col">
+            <form id="campaignForm" class="card panel">
+              <div class="grid two-col compact">
+                <label>
+                  <span>Nome da campanha</span>
+                  <input
+                    type="text"
+                    id="campaignName"
+                    required
+                    placeholder="Ex.: A Coroa do Dragão Negro"
+                  />
+                </label>
+
+                <label>
+                  <span>Seu personagem na campanha</span>
+                  <select id="hostCharacterSelect"></select>
+                </label>
+
+                <label>
+                  <span>Tema</span>
+                  <select id="campaignTheme">
+                    <option value="medieval">Medieval</option>
+                    <option value="gotica">Gótica</option>
+                    <option value="futurista">Futurista</option>
+                    <option value="terror">Terror</option>
+                    <option value="apocalipse">Pós-apocalipse</option>
+                    <option value="espacial">Espacial</option>
+                    <option value="piratas">Piratas</option>
+                    <option value="investigacao">Investigação</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Estilo visual das imagens</span>
+                  <select id="campaignImageStyle">
+                    <option value="realista">Realista</option>
+                    <option value="pixel art">Pixel art</option>
+                    <option value="dark fantasy">Dark fantasy</option>
+                    <option value="anime">Anime</option>
+                    <option value="pintura digital">Pintura digital</option>
+                    <option value="gótico ilustrado">Gótico ilustrado</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Duração</span>
+                  <select id="campaignDuration">
+                    <option value="curta">Curta</option>
+                    <option value="media" selected>Média</option>
+                    <option value="longa">Longa</option>
+                    <option value="epica">Épica</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Dificuldade</span>
+                  <select id="campaignDifficulty">
+                    <option>Casual</option>
+                    <option selected>Normal</option>
+                    <option>Difícil</option>
+                    <option>Brutal</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Número de jogadores</span>
+                  <select id="campaignPlayersNeeded">
+                    <option value="1">1 jogador</option>
+                    <option value="2">2 jogadores</option>
+                    <option value="3">3 jogadores</option>
+                    <option value="4">4 jogadores</option>
+                    <option value="5">5 jogadores</option>
+                    <option value="6">6 jogadores</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Contas convidadas</span>
+                  <input
+                    type="text"
+                    id="campaignInvites"
+                    placeholder="Ex.: mai, lucas ou email1@email.com, email2@email.com"
+                  />
+                </label>
+              </div>
+
+              <label>
+                <span>Descrição da campanha</span>
+                <textarea
+                  id="campaignDescription"
+                  rows="5"
+                  placeholder="Descreva a proposta da campanha, clima, objetivo e qualquer detalhe importante."
+                ></textarea>
+              </label>
+
+              <button class="btn primary wide" type="submit">
+                Criar campanha
+              </button>
+            </form>
+
+            <div class="card panel">
+              <div class="card-title row-between">
+                <h3>Campanhas disponíveis</h3>
+                <span class="count-badge" id="campaignCount">0</span>
+              </div>
+              <div id="campaignList" class="stack-list empty">
+                <p>Nenhuma campanha criada ainda.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-adventure">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">CENTRO DE AVENTURA</span>
+              <h2>Campanhas salvas e progresso</h2>
+              <p>
+                Escolha uma campanha para ver lobby, participantes, resumo,
+                estatísticas e continuar a aventura.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid adventure-layout">
+            <aside class="card panel">
+              <div class="card-title">
+                <h3>Suas campanhas</h3>
+              </div>
+              <div id="adventureCampaignList" class="stack-list empty">
+                <p>Nenhuma campanha selecionável.</p>
+              </div>
+            </aside>
+
+            <section
+              id="adventureDetail"
+              class="card panel adventure-detail empty"
+            >
+              <p>Selecione uma campanha para abrir o lobby ou a aventura.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
